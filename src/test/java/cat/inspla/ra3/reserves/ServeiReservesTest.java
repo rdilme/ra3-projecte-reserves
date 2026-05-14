@@ -31,6 +31,7 @@ class ServeiReservesTest {
     @Test
     void calcularCostTotalAmbDiversosRecursos() {
         ServeiReserves servei = new ServeiReserves();
+
         servei.afegirRecurs(new Aula("Aula 1", 30));
         servei.afegirRecurs(new Laboratori("Laboratori 1", 20, false));
         servei.afegirRecurs(new Equipament("Projector", 2));
@@ -43,6 +44,7 @@ class ServeiReservesTest {
     @Test
     void calcularCostTotalAmbHoresNegativesDonaError() {
         ServeiReserves servei = new ServeiReserves();
+
         servei.afegirRecurs(new Aula("Aula 1", 30));
 
         assertThrows(IllegalArgumentException.class, () -> {
@@ -53,6 +55,7 @@ class ServeiReservesTest {
     @Test
     void buscarPerNomRetornaRecursCorrecte() {
         ServeiReserves servei = new ServeiReserves();
+
         Aula aula = new Aula("Aula Gran", 40);
         Equipament equipament = new Equipament("Projector", 3);
 
@@ -69,6 +72,7 @@ class ServeiReservesTest {
     @Test
     void buscarPerNomIgnoraMajusculesIMinuscules() {
         ServeiReserves servei = new ServeiReserves();
+
         servei.afegirRecurs(new Aula("Aula Gran", 40));
 
         Reservable resultat = servei.buscarPerNom("aula gran");
@@ -80,6 +84,7 @@ class ServeiReservesTest {
     @Test
     void buscarPerNomInexistentRetornaNull() {
         ServeiReserves servei = new ServeiReserves();
+
         servei.afegirRecurs(new Aula("Aula Gran", 40));
 
         Reservable resultat = servei.buscarPerNom("No Existeix");
@@ -99,6 +104,7 @@ class ServeiReservesTest {
     @Test
     void comptarDisponiblesRetornaNombreCorrecte() {
         ServeiReserves servei = new ServeiReserves();
+
         Aula aula = new Aula("Aula 1", 30);
         Equipament projector = new Equipament("Projector", 2);
         Laboratori laboratori = new Laboratori("Laboratori 1", 20, true);
@@ -115,6 +121,7 @@ class ServeiReservesTest {
     @Test
     void getRecursosNoPermetModificarLaLlista() {
         ServeiReserves servei = new ServeiReserves();
+
         servei.afegirRecurs(new Aula("Aula 1", 30));
 
         List<Reservable> recursos = servei.getRecursos();

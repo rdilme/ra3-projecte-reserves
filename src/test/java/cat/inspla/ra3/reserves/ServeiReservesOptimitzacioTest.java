@@ -11,6 +11,7 @@ class ServeiReservesOptimitzacioTest {
     @Test
     void recursosOrdenatsPerNomRetornaCopiaOrdenada() {
         ServeiReserves servei = new ServeiReserves();
+
         servei.afegirRecurs(new Aula("Zoo", 20));
         servei.afegirRecurs(new Aula("Biblioteca", 20));
         servei.afegirRecurs(new Aula("Aula Magna", 20));
@@ -25,6 +26,7 @@ class ServeiReservesOptimitzacioTest {
     @Test
     void recursosOrdenatsPerNomNoModificaOrdreOriginal() {
         ServeiReserves servei = new ServeiReserves();
+
         servei.afegirRecurs(new Aula("Zoo", 20));
         servei.afegirRecurs(new Aula("Biblioteca", 20));
         servei.afegirRecurs(new Aula("Aula Magna", 20));
@@ -39,6 +41,7 @@ class ServeiReservesOptimitzacioTest {
     @Test
     void generarInformeInclouNomTipusIEstat() {
         ServeiReserves servei = new ServeiReserves();
+
         Aula aula = new Aula("Aula 1", 30);
         Laboratori laboratori = new Laboratori("Laboratori 1", 20, true);
         Equipament projector = new Equipament("Projector", 2);
