@@ -1,6 +1,8 @@
 package cat.inspla.ra3.reserves;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,6 +27,20 @@ class AulaTest {
         assertEquals(24.0, resultat);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+            "1, 12.0",
+            "2, 24.0",
+            "3, 36.0"
+    })
+    void calcularCostReservaAmbDiferentsHores(int hores, double costEsperat) {
+        Aula aula = new Aula("Aula Parametritzada", 20);
+
+        double resultat = aula.calcularCostReserva(hores);
+
+        assertEquals(costEsperat, resultat);
+    }
+
     @Test
     void crearAulaAmbCapacitatZeroDonaError() {
         assertThrows(IllegalArgumentException.class, () -> {
@@ -40,8 +56,17 @@ class AulaTest {
     }
 
     @Test
-    void reservarAulaCanviaDisponibilitat() {
+    void calcularCostReservaAmbHoresZeroDonaError() {
         Aula aula = new Aula("Aula 104", 20);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            aula.calcularCostReserva(0);
+        });
+    }
+
+    @Test
+    void reservarAulaCanviaDisponibilitat() {
+        Aula aula = new Aula("Aula 105", 20);
 
         aula.reservar();
 
@@ -50,7 +75,7 @@ class AulaTest {
 
     @Test
     void reservarAulaJaReservadaDonaError() {
-        Aula aula = new Aula("Aula 105", 20);
+        Aula aula = new Aula("Aula 106", 20);
 
         aula.reservar();
 
@@ -61,7 +86,7 @@ class AulaTest {
 
     @Test
     void alliberarAulaTornaAEstarDisponible() {
-        Aula aula = new Aula("Aula 106", 20);
+        Aula aula = new Aula("Aula 107", 20);
 
         aula.reservar();
         aula.alliberar();
